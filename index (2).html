@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoang Oanh Lam - Quản lý Tài nguyên & Môi trường</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Quicksand', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0d9488 0%, #0891b2 50%, #2563eb 100%);
+        }
+        
+        .eco-gradient {
+            background: linear-gradient(135deg, #22c55e 0%, #14b8a6 50%, #0ea5e9 100%);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .leaf-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80'%3E%3Cpath fill='%2322c55e' fill-opacity='0.05' d='M20 40c0-11 9-20 20-20s20 9 20 20-9 20-20 20-20-9-20-20zm10 0c0 5.5 4.5 10 10 10s10-4.5 10-10-4.5-10-10-10-10 4.5-10 10z'/%3E%3C/svg%3E");
+        }
+        
+        .gallery-item {
+            transition: all 0.4s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .poster-glow {
+            box-shadow: 0 0 60px rgba(34, 197, 94, 0.4);
+        }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 via-cyan-50 to-blue-50 leaf-pattern">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-card shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-leaf text-green-600 text-2xl"></i>
+                    <span class="text-xl font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+                        Hoang Oanh Lam
+                    </span>
+                </div>
+                <div class="hidden md:flex gap-6">
+                    <a href="#home" class="text-gray-700 hover:text-green-600 font-medium transition">Trang chủ</a>
+                    <a href="#about" class="text-gray-700 hover:text-green-600 font-medium transition">Giới thiệu</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-green-600 font-medium transition">Thư viện ảnh</a>
+                    <a href="#poster" class="text-gray-700 hover:text-green-600 font-medium transition">Poster</a>
+                    <a href="#contact" class="text-gray-700 hover:text-green-600 font-medium transition">Liên hệ</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700 text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="flex flex-col p-4 gap-3">
+                <a href="#home" class="text-gray-700 hover:text-green-600 font-medium">Trang chủ</a>
+                <a href="#about" class="text-gray-700 hover:text-green-600 font-medium">Giới thiệu</a>
+                <a href="#gallery" class="text-gray-700 hover:text-green-600 font-medium">Thư viện ảnh</a>
+                <a href="#poster" class="text-gray-700 hover:text-green-600 font-medium">Poster</a>
+                <a href="#contact" class="text-gray-700 hover:text-green-600 font-medium">Liên hệ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+        <div class="absolute inset-0 gradient-bg opacity-10"></div>
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-32 left-10 text-green-400 opacity-30 floating">
+            <i class="fas fa-leaf text-6xl"></i>
+        </div>
+        <div class="absolute bottom-32 right-10 text-blue-400 opacity-30 floating" style="animation-delay: 1s;">
+            <i class="fas fa-water text-6xl"></i>
+        </div>
+        <div class="absolute top-1/2 right-20 text-teal-400 opacity-20 floating" style="animation-delay: 0.5s;">
+            <i class="fas fa-recycle text-5xl"></i>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-4 text-center relative z-10">
+            <div class="mb-8">
+                <div class="w-40 h-40 mx-auto rounded-full eco-gradient p-1 shadow-2xl mb-6">
+                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+                        <i class="fas fa-user-graduate text-6xl text-teal-600"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">
+                <span class="bg-gradient-to-r from-green-600 via-teal-600 to-blue-600 bg-clip-text text-transparent">
+                    Hoang Oanh Lam
+                </span>
+            </h1>
+            
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <i class="fas fa-seedling text-green-500 text-xl"></i>
+                <p class="text-xl md:text-2xl text-gray-600 font-medium">
+                    Chuyên ngành Quản lý Tài nguyên & Môi trường
+                </p>
+                <i class="fas fa-globe-asia text-blue-500 text-xl"></i>
+            </div>
+            
+            <p class="text-lg text-gray-500 max-w-2xl mx-auto mb-8">
+                "Bảo vệ môi trường hôm nay, xây dựng tương lai bền vững cho thế hệ mai sau"
+            </p>
+            
+            <div class="flex justify-center gap-4 flex-wrap">
+                <a href="#about" class="eco-gradient text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">
+                    <i class="fas fa-arrow-right mr-2"></i>Khám phá
+                </a>
+                <a href="#gallery" class="bg-white text-teal-600 px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all border-2 border-teal-500">
+                    <i class="fas fa-images mr-2"></i>Thư viện ảnh
+                </a>
+            </div>
+            
+            <div class="mt-16 scroll-indicator">
+                <i class="fas fa-chevron-down text-teal-500 text-2xl"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white/70">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-leaf text-green-500 mr-3"></i>Giới thiệu
+                </h2>
+                <div class="w-24 h-1 eco-gradient mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="glass-card rounded-3xl p-8 shadow-xl">
+                    <h3 class="text-2xl font-bold text-teal-700 mb-4">
+                        <i class="fas fa-graduation-cap mr-2"></i>Về chuyên ngành
+                    </h3>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        <strong>Quản lý Tài nguyên và Môi trường</strong> là ngành học nghiên cứu về việc bảo tồn, sử dụng hợp lý và phát triển bền vững các nguồn tài nguyên thiên nhiên. Chuyên ngành này trang bị kiến thức về:
+                    </p>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span>Đánh giá tác động môi trường (ĐTM)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span>Quản lý chất thải và xử lý ô nhiễm</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span>Bảo tồn đa dạng sinh học</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                            <span>Phát triển bền vững và kinh tế xanh</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-card rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition">
+                        <i class="fas fa-tree text-4xl text-green-500 mb-3"></i>
+                        <h4 class="font-bold text-gray-700">Bảo tồn</h4>
+                        <p class="text-sm text-gray-500">Rừng & Đa dạng sinh học</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition">
+                        <i class="fas fa-water text-4xl text-blue-500 mb-3"></i>
+                        <h4 class="font-bold text-gray-700">Tài nguyên nước</h4>
+                        <p class="text-sm text-gray-500">Quản lý & Bảo vệ</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition">
+                        <i class="fas fa-recycle text-4xl text-teal-500 mb-3"></i>
+                        <h4 class="font-bold text-gray-700">Tái chế</h4>
+                        <p class="text-sm text-gray-500">Kinh tế tuần hoàn</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6 text-center shadow-lg hover:shadow-xl transition">
+                        <i class="fas fa-solar-panel text-4xl text-yellow-500 mb-3"></i>
+                        <h4 class="font-bold text-gray-700">Năng lượng sạch</h4>
+                        <p class="text-sm text-gray-500">Phát triển bền vững</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery Section -->
+    <section id="gallery" class="py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-images text-blue-500 mr-3"></i>Thư viện Hình ảnh Môi trường
+                </h2>
+                <div class="w-24 h-1 eco-gradient mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Bộ sưu tập hình ảnh phục vụ học tập và truyền thông về bảo vệ môi trường
+                </p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="filterGallery('all')" class="filter-btn active px-5 py-2 rounded-full font-medium bg-teal-600 text-white transition" data-filter="all">
+                    Tất cả
+                </button>
+                <button onclick="filterGallery('polluted')" class="filter-btn px-5 py-2 rounded-full font-medium bg-gray-200 text-gray-700 hover:bg-teal-600 hover:text-white transition" data-filter="polluted">
+                    <i class="fas fa-smog mr-1"></i>Ô nhiễm
+                </button>
+                <button onclick="filterGallery('clean')" class="filter-btn px-5 py-2 rounded-full font-medium bg-gray-200 text-gray-700 hover:bg-teal-600 hover:text-white transition" data-filter="clean">
+                    <i class="fas fa-leaf mr-1"></i>Trong lành
+                </button>
+                <button onclick="filterGallery('collect')" class="filter-btn px-5 py-2 rounded-full font-medium bg-gray-200 text-gray-700 hover:bg-teal-600 hover:text-white transition" data-filter="collect">
+                    <i class="fas fa-trash-alt mr-1"></i>Thu gom
+                </button>
+                <button onclick="filterGallery('sort')" class="filter-btn px-5 py-2 rounded-full font-medium bg-gray-200 text-gray-700 hover:bg-teal-600 hover:text-white transition" data-filter="sort">
+                    <i class="fas fa-th-large mr-1"></i>Phân loại
+                </button>
+                <button onclick="filterGallery('recycle')" class="filter-btn px-5 py-2 rounded-full font-medium bg-gray-200 text-gray-700 hover:bg-teal-600 hover:text-white transition" data-filter="recycle">
+                    <i class="fas fa-recycle mr-1"></i>Tái chế
+                </button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryGrid">
+                <!-- Polluted Environment -->
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="polluted" onclick="openLightbox(this)">
+                    <div class="relative h-64 bg-gradient-to-br from-gray-400 to-gray-600">
+                        <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?w=600&h=400&fit=crop" alt="Ô nhiễm không khí" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-red-500 text-white text-xs px-3 py-1 rounded-full">Ô nhiễm</span>
+                            <h4 class="text-white font-bold mt-2">Ô nhiễm không khí đô thị</h4>
+                            <p class="text-gray-200 text-sm">Khói bụi từ các nhà máy công nghiệp</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="polluted" onclick="openLightbox(this)">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1530587191325-3db32d826c18?w=600&h=400&fit=crop" alt="Ô nhiễm nước" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-red-500 text-white text-xs px-3 py-1 rounded-full">Ô nhiễm</span>
+                            <h4 class="text-white font-bold mt-2">Rác thải nhựa trên biển</h4>
+                            <p class="text-gray-200 text-sm">Ảnh hưởng nghiêm trọng đến hệ sinh thái biển</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Clean Environment -->
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="clean" onclick="openLightbox(this)">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&h=400&fit=crop" alt="Rừng xanh" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-green-500 text-white text-xs px-3 py-1 rounded-full">Trong lành</span>
+                            <h4 class="text-white font-bold mt-2">Rừng nguyên sinh</h4>
+                            <p class="text-gray-200 text-sm">Lá phổi xanh của Trái Đất</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="clean" onclick="openLightbox(this)">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&h=400&fit=crop" alt="Đồng cỏ xanh" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-green-500 text-white text-xs px-3 py-1 rounded-full">Trong lành</span>
+                            <h4 class="text-white font-bold mt-2">Cảnh quan thiên nhiên</h4>
+                            <p class="text-gray-200 text-sm">Không khí trong lành, cây cối xanh tươi</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Waste Collection -->
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="collect" onclick="openLightbox(this)">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&h=400&fit=crop" alt="Thu gom rác" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-orange-500 text-white text-xs px-3 py-1 rounded-full">Thu gom</span>
+                            <h4 class="text-white font-bold mt-2">Hoạt động thu gom rác</h4>
+                            <p class="text-gray-200 text-sm">Tình nguyện viên dọn vệ sinh bãi biển</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="collect" onclick="openLightbox(this)">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?w=600&h=400&fit=crop" alt="Dọn vệ sinh" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-orange-500 text-white text-xs px-3 py-1 rounded-full">Thu gom</span>
+                            <h4 class="text-white font-bold mt-2">Chiến dịch làm sạch môi trường</h4>
+                            <p class="text-gray-200 text-sm">Cộng đồng chung tay bảo vệ môi trường</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Waste Sorting -->
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="sort" onclick="openLightbox(this)">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&h=400&fit=crop" alt="Phân loại rác" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-purple-500 text-white text-xs px-3 py-1 rounded-full">Phân loại</span>
+                            <h4 class="text-white font-bold mt-2">Thùng rác phân loại</h4>
+                            <p class="text-gray-200 text-sm">Phân loại rác tại nguồn</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="sort" onclick="openLightbox(this)">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=600&h=400&fit=crop" alt="Phân loại rác thải" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-purple-500 text-white text-xs px-3 py-1 rounded-full">Phân loại</span>
+                            <h4 class="text-white font-bold mt-2">Hệ thống phân loại rác</h4>
+                            <p class="text-gray-200 text-sm">Rác hữu cơ, vô cơ, tái chế</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recycling -->
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="recycle" onclick="openLightbox(this)">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?w=600&h=400&fit=crop" alt="Tái chế" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-teal-500 text-white text-xs px-3 py-1 rounded-full">Tái chế</span>
+                            <h4 class="text-white font-bold mt-2">Tái chế chai nhựa</h4>
+                            <p class="text-gray-200 text-sm">Biến rác thải thành tài nguyên</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="recycle" onclick="openLightbox(this)">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop" alt="Sản phẩm tái chế" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-teal-500 text-white text-xs px-3 py-1 rounded-full">Tái chế</span>
+                            <h4 class="text-white font-bold mt-2">Sản phẩm từ vật liệu tái chế</h4>
+                            <p class="text-gray-200 text-sm">Kinh tế tuần hoàn bền vững</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="clean" onclick="openLightbox(this)">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&h=400&fit=crop" alt="Thiên nhiên" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-green-500 text-white text-xs px-3 py-1 rounded-full">Trong lành</span>
+                            <h4 class="text-white font-bold mt-2">Hệ sinh thái đa dạng</h4>
+                            <p class="text-gray-200 text-sm">Bảo tồn đa dạng sinh học</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg cursor-pointer" data-category="recycle" onclick="openLightbox(this)">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&h=400&fit=crop" alt="Bảo vệ môi trường" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <span class="bg-teal-500 text-white text-xs px-3 py-1 rounded-full">Tái chế</span>
+                            <h4 class="text-white font-bold mt-2">Trồng cây xanh</h4>
+                            <p class="text-gray-200 text-sm">Phủ xanh đất trống, đồi trọc</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Poster Section -->
+    <section id="poster" class="py-20 bg-gradient-to-br from-green-100 via-teal-50 to-blue-100">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-award text-yellow-500 mr-3"></i>Poster Bảo vệ Môi trường
+                </h2>
+                <div class="w-24 h-1 eco-gradient mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Tài liệu truyền thông phục vụ công tác giáo dục và nâng cao nhận thức cộng đồng
+                </p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-8 items-center">
+                <!-- Poster Display -->
+                <div class="lg:w-1/2">
+                    <div class="poster-glow rounded-3xl overflow-hidden bg-white p-3">
+                        <div class="relative rounded-2xl overflow-hidden" style="aspect-ratio: 3/4;">
+                            <div class="absolute inset-0 eco-gradient"></div>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-white">
+                                <!-- Poster Content -->
+                                <div class="text-center">
+                                    <i class="fas fa-globe-americas text-7xl mb-6 opacity-90"></i>
+                                    <h3 class="text-3xl md:text-4xl font-bold mb-4 leading-tight">
+                                        BẢO VỆ<br>MÔI TRƯỜNG
+                                    </h3>
+                                    <div class="w-16 h-1 bg-white mx-auto mb-4 rounded-full"></div>
+                                    <p class="text-lg md:text-xl font-medium mb-6 opacity-95">
+                                        LÀ BẢO VỆ<br>CUỘC SỐNG
+                                    </p>
+                                    
+                                    <div class="flex justify-center gap-6 mb-6">
+                                        <div class="text-center">
+                                            <i class="fas fa-recycle text-3xl mb-2"></i>
+                                            <p class="text-xs">TÁI CHẾ</p>
+                                        </div>
+                                        <div class="text-center">
+                                            <i class="fas fa-trash-alt text-3xl mb-2"></i>
+                                            <p class="text-xs">GIẢM RÁC</p>
+                                        </div>
+                                        <div class="text-center">
+                                            <i class="fas fa-tree text-3xl mb-2"></i>
+                                            <p class="text-xs">TRỒNG CÂY</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-white/20 rounded-xl p-4 backdrop-blur-sm">
+                                        <p class="text-sm font-medium">
+                                            "Mỗi hành động nhỏ góp phần tạo nên sự thay đổi lớn cho hành tinh xanh"
+                                        </p>
+                                    </div>
+                                    
+                                    <div class="mt-6 flex items-center justify-center gap-2">
+                                        <i class="fas fa-leaf"></i>
+                                        <span class="text-sm font-semibold">Hoang Oanh Lam - QLTN&MT</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Poster Description -->
+                <div class="lg:w-1/2">
+                    <div class="glass-card rounded-3xl p-8 shadow-xl">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 eco-gradient rounded-full flex items-center justify-center">
+                                <i class="fas fa-info-circle text-white text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">Thông tin Poster</h3>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-tag text-teal-600 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-700">Chủ đề</h4>
+                                    <p class="text-gray-600">Bảo vệ môi trường - Bảo vệ cuộc sống</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-bullseye text-teal-600 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-700">Mục đích</h4>
+                                    <p class="text-gray-600">Tuyên truyền, giáo dục nâng cao nhận thức cộng đồng về bảo vệ môi trường</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-users text-teal-600 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-700">Đối tượng</h4>
+                                    <p class="text-gray-600">Học sinh, sinh viên, cộng đồng dân cư</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-lightbulb text-teal-600 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-700">Thông điệp chính</h4>
+                                    <p class="text-gray-600">Khuyến khích 3 hành động: Tái chế - Giảm rác thải - Trồng cây xanh để góp phần bảo vệ Trái Đất</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl border-l-4 border-green-500">
+                            <p class="text-gray-700 italic">
+                                <i class="fas fa-quote-left text-green-400 mr-2"></i>
+                                Poster được thiết kế bởi sinh viên ngành Quản lý Tài nguyên & Môi trường, phục vụ mục đích học tập và truyền thông môi trường.
+                            </p>
+                        </div>
+                        
+                        <button class="mt-6 w-full eco-gradient text-white py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                            <i class="fas fa-download"></i>
+                            Tải Poster
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white/70">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-envelope text-teal-500 mr-3"></i>Liên hệ
+                </h2>
+                <div class="w-24 h-1 eco-gradient mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="glass-card rounded-3xl p-8 shadow-xl">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Thông tin liên hệ</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 eco-gradient rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-sm">Họ và tên</p>
+                                    <p class="font-semibold text-gray-800">Hoang Oanh Lam</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 eco-gradient rounded-full flex items-center justify-center">
+                                    <i class="fas fa-graduation-cap text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-sm">Chuyên ngành</p>
+                                    <p class="font-semibold text-gray-800">Quản lý Tài nguyên & Môi trường</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 eco-gradient rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 text-sm">Email</p>
+                                    <p class="font-semibold text-gray-800">hoangoanlam@email.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">Gửi tin nhắn</h3>
+                        <form class="space-y-4">
+                            <input type="text" placeholder="Họ và tên" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition">
+                            <input type="email" placeholder="Email" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition">
+                            <textarea placeholder="Nội dung tin nhắn" rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition resize-none"></textarea>
+                            <button type="submit" class="w-full eco-gradient text-white py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition">
+                                <i class="fas fa-paper-plane mr-2"></i>Gửi tin nhắn
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-10">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-leaf text-3xl"></i>
+                    <div>
+                        <h4 class="font-bold text-xl">Hoang Oanh Lam</h4>
+                        <p class="text-white/80 text-sm">Quản lý Tài nguyên & Môi trường</p>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-6 pt-6 text-center">
+                <p class="text-white/80 text-sm">
+                    © 2024 Hoang Oanh Lam. Tất cả quyền được bảo lưu. | 
+                    <i class="fas fa-heart text-red-400 mx-1"></i> Vì một Trái Đất xanh
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="absolute top-4 right-4 text-white text-3xl hover:text-gray-300 transition">
+            <i class="fas fa-times"></i>
+        </button>
+        <img src="" alt="Lightbox Image" id="lightboxImg">
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking links
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Gallery Filter
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-teal-600', 'text-white');
+                btn.classList.add('bg-gray-200', 'text-gray-700');
+            });
+            
+            event.target.classList.remove('bg-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-teal-600', 'text-white');
+            
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                    item.style.animation = 'fadeIn 0.5s ease';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // Lightbox Functions
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add fadeIn animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Scroll Animation for sections
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
